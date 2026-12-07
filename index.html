@@ -92,7 +92,8 @@ h3{font:700 20px/1.2 Fraunces,Georgia,serif;margin:0}
 .sw button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
 .incart{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
 .panel li .lc{float:none;color:#d7e6dc;font-size:13px}
-@media(max-width:600px){.sw button{width:30px;height:30px}}
+@media(max-width:600px){.sw{gap:5px}.sw button{width:26px;height:26px}}
+@media(max-width:600px){.brand{flex-direction:column;align-items:center;text-align:center;gap:10px}.brand i{flex:none}.logo{width:150px}.filters{flex-wrap:nowrap;overflow-x:auto;margin:22px -16px 0;padding:0 16px 6px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters button{flex:none;min-height:40px;padding:0 14px}.slipbar{flex-wrap:nowrap;gap:10px;padding:8px 12px}.slipbar .tel{display:none}.slipbar .sum{font-size:14px;line-height:1.3}.slipbar .sum b{font-size:20px}.slip button.main{padding:0 14px;white-space:nowrap}h1{font-size:34px}body{padding-bottom:72px}}
 .vol{margin:2px 0 0;font-size:13px;color:var(--soft)}
 .vol b{color:var(--red);font-weight:700}
 .panel li s{opacity:.6;margin-right:4px}
@@ -393,7 +394,7 @@ function render(){
   const items=P.filter(p=>cart[p.id]);
   const paid=custom.filter(c=>c.price), np=items.reduce((a,p)=>a+cart[p.id],0)+paid.length, nc=custom.length-paid.length, ornTot=nc?lineTot({price:ORN},nc):0, tot=items.reduce((a,p)=>a+itemTot(p),0)+paid.reduce((a,c)=>a+c.price,0)+ornTot, n=np+nc;
   const cTxt=nc?`${nc} ornement${nc>1?"s":""} perso`:"";
-  $("sum").innerHTML=n?`${nc?"à partir de ":""}<b>${tot} $</b> `+[np?`${np} article${np>1?"s":""}`:"",cTxt].filter(Boolean).join(" + "):"Ta liste est vide. Ajoute des cadeaux pour faire ta commande.";
+  $("sum").innerHTML=n?`${nc?"à partir de ":""}<b>${tot} $</b> `+[np?`${np} article${np>1?"s":""}`:"",cTxt].filter(Boolean).join(" + "):"Ta liste est vide.";
   $("toggle").disabled=!n; if(!n)$("slip").classList.remove("open");
   $("toggle").textContent=$("slip").classList.contains("open")?"Fermer":"Voir ma commande";
   $("lines").innerHTML=items.flatMap(p=>groups(p.id).map(([c,v])=>`<li>${v} × ${esc(p.n)} <span class="lc">(${esc(c)})</span> <span>${pct(v)?`<s>${v*p.price} $</s> `:""}${lineTot(p,v)} $</span>${pct(v)?`<span class="idea">Rabais de volume : -${Math.round(pct(v)*100)} %</span>`:""}</li>`)).join("")+custom.map((c,i)=>`<li>1 × ${c.price?esc(c.m)+" avec le nom":"Ornement perso : "+esc(c.m)}${c.nom?` « ${esc(c.nom)} »`:""} <span>${c.price?c.price+" $":"dès "+ORN+" $"}</span><button class="rm" type="button" data-rc="${i}">Retirer</button>${c.idee?`<span class="idea">Idée : ${esc(c.idee)}</span>`:""}${c.col?`<span class="idea">Couleurs : ${esc(c.col)}</span>`:""}</li>`).join("")+(pct(nc)?`<li>Rabais de volume ornements (${nc}) : -${Math.round(pct(nc)*100)} % <span>-${nc*ORN-ornTot} $</span></li>`:"");
