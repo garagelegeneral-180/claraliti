@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claraliti 3D</title>
+<meta name="description" content="Plus de 100 idées cadeaux imprimées en 3D à Sherbrooke, dès 5 $. Rabais de volume jusqu'à -20 %. Commande par texto au 819-674-5753.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://garagelegeneral-180.github.io/claraliti/">
+<meta property="og:title" content="Claraliti 3D · Idées cadeaux imprimées en 3D">
+<meta property="og:description" content="Plus de 100 idées dès 5 $, rabais jusqu'à -20 %. Commande par texto au 819-674-5753.">
+<meta property="og:image" content="https://garagelegeneral-180.github.io/claraliti/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://garagelegeneral-180.github.io/claraliti/apercu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Outfit:wght@400;500;700&family=Courgette&family=Bungee&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm, homemade holiday gift catalogue, cheerful but tidy
+   IDEA the mail-order Christmas wish book: products with hanging price tags, an order slip you fill in
+   PICTURE the product grid itself, big photos with red price tags, under a fir-green band
+   COLOUR fir green #0f3b2c ground for the top band, white pages, Christmas red #d62839 tags, gold #f2c14e for the star accent
+   TYPE Fraunces 900 display + Outfit text
+   LAYOUT title band with filters, 3-4 col grid of cards; phone: 1-2 cols, order slip as sticky bottom bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1f18);--card:light-dark(#ffffff,#12291f);--ink:light-dark(#13241d,#eef4ef);--soft:light-dark(#566a60,#a9bdb2);--line:light-dark(#dfe7e2,#24463a);--fir:#0f3b2c;--red:#d62839;--gold:#f2c14e;--wash:light-dark(#f2f6f3,#0f261d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--fir);color:#fff;position:relative;overflow:hidden}
+.top svg.snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.head{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+h1{font:400 clamp(36px,6vw,64px)/1.15 Courgette,Fraunces,Georgia,serif;letter-spacing:0;margin:0;text-wrap:balance}
+h1 .star{color:var(--gold)}
+.brand{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #ffffff33}
+.brand{align-items:center}
+.tw{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+.logo{width:clamp(140px,17vw,190px);height:auto;flex:none;display:block}
+.top{padding-bottom:clamp(64px,7vw,88px)}
+.garland{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;pointer-events:none}
+.noel{display:inline-block;margin-top:14px;background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:6px 14px;border-radius:999px}
+.brand i{font-style:normal;color:#d7e6dc;font-size:15px;flex:1}
+.brand .slogan{display:block;font:400 clamp(20px,2.6vw,28px)/1.25 Courgette,Georgia,serif;color:var(--gold);margin-bottom:2px}
+.brand a{color:#fff;font-weight:700;font-size:17px;text-decoration:none;white-space:nowrap;border:1.5px solid #ffffff66;border-radius:999px;padding:8px 16px}
+.brand a:hover{border-color:#fff}
+.slipbar .tel{color:#fff;font-weight:700;white-space:nowrap;text-decoration:none}
+.lede{font-size:17px;max-width:46ch;margin:14px 0 0;color:#d7e6dc}
+.facts{display:grid;gap:10px;margin:0;padding:0;list-style:none;font-size:15px;color:#d7e6dc}
+.facts li{display:flex;gap:10px;align-items:flex-start}
+.facts b{color:#fff;font-weight:500}
+.facts svg{flex:none;margin-top:3px}
+.filters{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.filters button{font:500 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.filters button:hover{border-color:#fff}
+.filters button[aria-pressed=true]{background:#fff;color:var(--fir);border-color:#fff}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.ph{aspect-ratio:1/1;background:var(--wash);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;right:-4px;background:var(--red);color:#fff;font:900 24px/1 Fraunces,serif;padding:10px 16px 10px 22px;border-radius:6px 0 0 6px;white-space:nowrap;box-shadow:0 2px 0 #0003}
+.tag::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff}
+.tag small{font:500 13px Outfit,sans-serif;margin-left:2px}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kind{font-size:13px;color:var(--soft)}
+h3{font:700 20px/1.2 Fraunces,Georgia,serif;margin:0}
+.desc{margin:0;font-size:15px;color:var(--soft);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.add{font:700 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--fir);color:#fff;cursor:pointer}
+:root[data-theme=dark] .add{background:#2c7a5b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .add{background:#2c7a5b}}
+.add:hover{filter:brightness(1.15)}
+.qty{display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);border-radius:10px}
+.qty button{width:44px;height:42px;border:0;background:transparent;color:var(--ink);font:700 20px Outfit,sans-serif;cursor:pointer}
+.qty span{min-width:2ch;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.empty{color:var(--soft);padding:40px 0}
+.newb{position:absolute;top:14px;left:12px;background:var(--gold);color:#13241d;font:700 13px Outfit,sans-serif;padding:4px 10px;border-radius:999px}
+.cpick{margin-top:8px}
+.clab{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+.clab b{color:var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:28px;height:28px;border-radius:50%;border:1.5px solid #0003;cursor:pointer;padding:0;font:700 13px Outfit,sans-serif;color:var(--soft);background:var(--wash)}
+.sw button.any{border-style:dashed;border-color:var(--soft)}
+.sw button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+.incart{display:block;margin-top:6px;font-size:13px;color:var(--soft)}
+.panel li .lc{float:none;color:#d7e6dc;font-size:13px}
+@media(max-width:600px){.sw button{width:30px;height:30px}}
+.vol{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.vol b{color:var(--red);font-weight:700}
+.panel li s{opacity:.6;margin-right:4px}
+.orn{background:var(--wash)}
+.orn .head2{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 28px;margin-bottom:20px}
+.orn h2{font:900 clamp(28px,4vw,44px)/1.1 Fraunces,Georgia,serif;margin:0;text-wrap:balance}
+.orn h2 span{color:var(--red)}
+.orn .sub .from{display:inline-block;margin-left:4px;background:var(--red);color:#fff;font-size:15px;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.orn .sub{margin:8px 0 0;color:var(--soft);font-size:17px;max-width:60ch}
+.orn .pill{background:var(--red);color:#fff;font-weight:700;font-size:15px;padding:8px 16px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.orn figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px #0f3b2c22;background:#f5efe8}
+.orn figure img{width:100%;height:auto}
+.orn ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 24px;list-style:none;padding:0;margin:20px 0 0;font-size:15px;color:var(--soft)}
+.orn li b{color:var(--ink);font-weight:700}
+.orn .note{font-size:13px;color:var(--soft);margin:14px 0 0}
+.oform{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px}
+.oform h3{grid-column:1/-1;font:700 24px/1.2 Fraunces,Georgia,serif}
+.oform p.hint{grid-column:1/-1;margin:-6px 0 0;color:var(--soft);font-size:15px}
+.oform label{display:flex;flex-direction:column;gap:6px;font-weight:500;font-size:15px}
+.oform .full{grid-column:1/-1}
+.oform input,.oform select,.oform textarea{font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+.oform textarea{resize:vertical;min-height:96px}
+.oform input:focus-visible,.oform select:focus-visible,.oform textarea:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.oform .go{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.oform .go .add{background:var(--red)}
+#o-msg{font-size:15px;color:var(--soft)}
+.panel li .rm{float:none;margin-left:8px;background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:8px;font:500 13px Outfit,sans-serif;padding:2px 8px;cursor:pointer;min-height:28px}
+.perso{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.perso input{flex:1 1 120px;font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.perso input:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.add2{font:700 15px Outfit,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer;white-space:nowrap;flex:1 1 auto}
+.add2:hover{filter:brightness(1.1)}
+.pnote{font-size:13px;color:var(--red);font-weight:700}
+.panel li .idea{display:block;float:none;clear:both;white-space:normal;font-size:13px;color:#d7e6dc}
+@media(max-width:1000px){.oform{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.oform{grid-template-columns:minmax(0,1fr)}}
+.perso select{flex:1 1 120px;font:16px Outfit,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
+.credits{background:var(--wash);font-size:14px;color:var(--soft)}
+.credits h2{font:700 20px Fraunces,serif;color:var(--ink);margin:0 0 8px}
+.credits ul{columns:2 260px;padding-left:18px;margin:10px 0 0}
+.credits a{color:inherit}
+.slip{position:fixed;left:0;right:0;bottom:0;background:var(--fir);color:#fff;z-index:5;box-shadow:0 -6px 24px #0003}
+.slipbar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.slipbar .sum{flex:1;font-size:15px}
+.slipbar .sum b{font:900 24px Fraunces,serif;margin-right:6px;white-space:nowrap}
+.slip button.main{font:700 15px Outfit,sans-serif;min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--red);color:#fff;cursor:pointer}
+.slip button.main:disabled{opacity:.45;cursor:default}
+.panel{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px) 16px;display:none}
+.slip.open .panel{display:block}
+.panel ol{margin:0 0 12px;padding:12px 16px 12px 34px;background:#ffffff12;border-radius:10px;max-height:38vh;overflow:auto;font-size:15px}
+.panel li{padding:2px 0}
+.panel li span{float:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.panel .how{font-size:14px;color:#d7e6dc;margin:0 0 10px}
+.panel .acts{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{font:500 15px Outfit,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid #ffffff66;background:transparent;color:#fff;cursor:pointer}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.body{padding:12px}.desc{display:none}h3{font-size:16px}.tag{font-size:19px;padding:8px 12px 8px 18px;top:10px}.row{flex-direction:column;align-items:stretch}.add{width:100%}.qty{justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <svg class="snow" aria-hidden="true" id="snow"></svg>
+  <svg class="garland" aria-hidden="true" id="garland"></svg>
+  <div class="wrap">
+    <div class="brand"><svg class="logo" viewBox="0 0 320 322" role="img" aria-label="Logo Claraliti 3D"><defs><radialGradient id="gY"><stop offset="0" stop-color="#fffbe0"/><stop offset=".35" stop-color="#f5c518" stop-opacity=".55"/><stop offset="1" stop-color="#f5c518" stop-opacity="0"/></radialGradient><radialGradient id="gS"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dfe6ee" stop-opacity=".5"/><stop offset="1" stop-color="#dfe6ee" stop-opacity="0"/></radialGradient><linearGradient id="tY" x1="1" x2="0"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#f5c518" stop-opacity="0"/></linearGradient><linearGradient id="tS" x1="1" x2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#c9ced4" stop-opacity="0"/></linearGradient><g id="sY"><path d="M0 0L-2.59 -3.56L0.00 -11.00ZM0 0L2.59 -3.56L10.46 -3.40ZM0 0L4.18 1.36L6.47 8.90ZM0 0L0.00 4.40L-6.47 8.90ZM0 0L-4.18 1.36L-10.46 -3.40Z" fill="#d49b00"/><path d="M0 0L0.00 -11.00L2.59 -3.56ZM0 0L10.46 -3.40L4.18 1.36ZM0 0L6.47 8.90L0.00 4.40ZM0 0L-6.47 8.90L-4.18 1.36ZM0 0L-10.46 -3.40L-2.59 -3.56Z" fill="#ffe46b"/></g><g id="sS"><path d="M0 0L-2.59 -3.56L0.00 -11.00ZM0 0L2.59 -3.56L10.46 -3.40ZM0 0L4.18 1.36L6.47 8.90ZM0 0L0.00 4.40L-6.47 8.90ZM0 0L-4.18 1.36L-10.46 -3.40Z" fill="#9aa3ad"/><path d="M0 0L0.00 -11.00L2.59 -3.56ZM0 0L10.46 -3.40L4.18 1.36ZM0 0L6.47 8.90L0.00 4.40ZM0 0L-6.47 8.90L-4.18 1.36ZM0 0L-10.46 -3.40L-2.59 -3.56Z" fill="#f4f7fa"/></g></defs><g transform="translate(10 14)"><path d="M150 200C95 160 45 122 55 76C63 40 115 30 150 68C185 30 237 40 245 76C255 122 205 160 150 200Z" transform="translate(8 8)" fill="#3b3f44"/><path d="M150 200C95 160 45 122 55 76C63 40 115 30 150 68C185 30 237 40 245 76C255 122 205 160 150 200Z" fill="#0b0b0c" stroke="#c9ced4" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 200C205 160 255 122 245 76C240 54 222 44 204 46C226 54 236 74 230 100C222 136 186 166 150 192Z" fill="#2a2d31"/><ellipse cx="96" cy="70" rx="24" ry="13" transform="rotate(-35 96 70)" fill="#fff" opacity=".16"/><ellipse cx="86" cy="64" rx="7" ry="4" transform="rotate(-35 86 64)" fill="#fff" opacity=".35"/></g><g font-family="Bungee,'Arial Black',Impact,sans-serif" font-size="50" text-anchor="middle"><text x="165" y="173" fill="#7a5a05">3D</text><text x="164" y="172" fill="#9c7408">3D</text><text x="163" y="171" fill="#b8890a">3D</text><text x="162" y="170" fill="#d4a10c">3D</text><text x="160" y="168" fill="#f5c518">3D</text></g><g transform="translate(10 -10)"><ellipse cx="150" cy="291" rx="30" ry="5" fill="#000" opacity=".3"/><path d="M124 245 150 258 150 286 124 273Z" fill="#d62839"/><path d="M150 258 176 245 176 273 150 286Z" fill="#a81d2c"/><path d="M150 232 176 245 150 258 124 245Z" fill="#ff5a6a"/><path d="M137 251.5 137 279.5" stroke="#f5c518" stroke-width="6"/><path d="M163 251.5 163 279.5" stroke="#d4a10c" stroke-width="6"/><path d="M137 238.5 163 251.5M163 238.5 137 251.5" stroke="#ffd84a" stroke-width="5.5"/><path d="M150 245C140 230 126 232 131 240 134 245 144 246 150 245ZM150 245C160 230 174 232 169 240 166 245 156 246 150 245Z" fill="#f5c518" stroke="#b8890a" stroke-width="1.3"/><circle cx="150" cy="244" r="3.8" fill="#d4a10c"/></g><text x="160" y="100" text-anchor="middle" font-family="Courgette,'Brush Script MT',cursive" font-size="56" fill="#fff" stroke="#0b0b0c" stroke-width="8" stroke-linejoin="round" paint-order="stroke">Claraliti</text><g transform="translate(16 14)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tY)" transform="rotate(-46.6)"/><circle class="tw" r="15" fill="url(#gY)" style="animation-delay:0.00s"/><use href="#sY" transform="rotate(0)"/></g><g transform="translate(88 14)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tS)" transform="rotate(-27.9)"/><circle class="tw" r="15" fill="url(#gS)" style="animation-delay:0.37s"/><use href="#sS" transform="rotate(23)"/></g><g transform="translate(160 14)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tY)" transform="rotate(0.0)"/><circle class="tw" r="15" fill="url(#gY)" style="animation-delay:0.74s"/><use href="#sY" transform="rotate(46)"/></g><g transform="translate(232 14)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tS)" transform="rotate(27.9)"/><circle class="tw" r="15" fill="url(#gS)" style="animation-delay:1.11s"/><use href="#sS" transform="rotate(69)"/></g><g transform="translate(304 14)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tY)" transform="rotate(46.6)"/><circle class="tw" r="15" fill="url(#gY)" style="animation-delay:1.48s"/><use href="#sY" transform="rotate(20)"/></g><g transform="translate(282 108)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tS)" transform="rotate(71.0)"/><circle class="tw" r="15" fill="url(#gS)" style="animation-delay:1.85s"/><use href="#sS" transform="rotate(43)"/></g><g transform="translate(230 190)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tY)" transform="rotate(119.7)"/><circle class="tw" r="15" fill="url(#gY)" style="animation-delay:2.22s"/><use href="#sY" transform="rotate(66)"/></g><g transform="translate(160 306)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tS)" transform="rotate(180.0)"/><circle class="tw" r="15" fill="url(#gS)" style="animation-delay:2.59s"/><use href="#sS" transform="rotate(17)"/></g><g transform="translate(90 190)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tY)" transform="rotate(-119.7)"/><circle class="tw" r="15" fill="url(#gY)" style="animation-delay:2.96s"/><use href="#sY" transform="rotate(40)"/></g><g transform="translate(38 108)"><path d="M-2 -3.2L-40 0L-2 3.2Z" fill="url(#tS)" transform="rotate(-71.0)"/><circle class="tw" r="15" fill="url(#gS)" style="animation-delay:3.33s"/><use href="#sS" transform="rotate(63)"/></g></svg><i><span class="slogan">Des p'tits trésors en 3D, pis des gros sourires !</span>Une petite entreprise dédiée à Clara.</i><a href="tel:+18196745753">819-674-5753</a></div>
+    <div class="head">
+      <div>
+        <h1>Idées cadeaux imprimées en 3D <span class="star">★</span></h1>
+        <p class="lede">Des fidgets, des jouets articulés, des porte-clés et des petits cadeaux pour les bas de Noël. Chaque objet est imprimé ici, sur commande.</p>
+        <span class="noel">Joyeux Noël ! Commande tôt pour l'avoir sous le sapin</span>
+      </div>
+      <ul class="facts">
+        <li><svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#f2c14e" stroke-width="2.5"/></svg><span><b>Choisis ta couleur</b> sur chaque article : rouge, bleu, blanc, noir, arc-en-ciel, et argent, or, vert, rose ou orange en silk (fini soie brillant). Si on ne l'a pas, on t'en propose une autre.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 2l2.4 5 5.6.6-4.2 3.8 1.2 5.6L10 14.2 5 17l1.2-5.6L2 7.6 7.6 7z" fill="none" stroke="#f2c14e" stroke-width="2"/></svg><span><b>Rabais de volume :</b> 2 pareils de la même couleur = -10 %, 3 = -15 %, 4 et plus = -20 %. On les imprime ensemble, tu économises.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20"><path d="M3 10l5 5 9-10" fill="none" stroke="#f2c14e" stroke-width="2.5"/></svg><span><b>Imprimé sur demande.</b> Commande tôt pour l'avoir avant Noël.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="2" fill="none" stroke="#f2c14e" stroke-width="2.5"/></svg><span><b>Pour commander :</b> ajoute tes articles, puis envoie ta liste par courriel ou par texto au <b>819-674-5753</b>.</span></li>
+      </ul>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Catégories"></div>
+  </div>
+</header>
+
+<section class="orn band" id="ornements" aria-labelledby="orn-t">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <h2 id="orn-t">Ornements de Noël <span>personnalisés</span></h2>
+        <p class="sub">Créations maison Claraliti, sculptées en 3D avec le nom de ton choix. Choisis un modèle, le nom et les couleurs : on l'imprime pour toi. <b class="from">À partir de 12 $</b> <b class="from">2 = -10 % · 3 = -15 % · 4 et plus = -20 %</b></p>
+      </div>
+      <a class="pill" href="tel:+18196745753">Commander : 819-674-5753</a>
+    </div>
+    <figure><img src="img/affiche_noel.jpg?v=2" alt="Huit ornements de Noël personnalisés imprimés en 3D : cœur coussin avec neige et flocons, petit tas rigolo, flocon d'os en 3D, boule étoilée, couronne de houx, sapin étoilé, rondin du bûcheron et boule aux flocons" width="1800" height="1204" loading="lazy"></figure>
+    <ul>
+      <li><b>Cœur coussin</b> : neige, flocons et nom sculptés</li>
+      <li><b>Le p'tit tas</b> : pour les farceurs</li>
+      <li><b>Flocon d'os 3D</b> : pour ton chien</li>
+      <li><b>Boule étoilée</b> : étoiles ajourées</li>
+      <li><b>Couronne de houx</b> : avec boucle et ruban</li>
+      <li><b>Sapin étoilé</b> : le nom dans le sapin</li>
+      <li><b>Rondin du bûcheron</b> : avec hache en relief</li>
+      <li><b>Boule aux flocons</b> : flocons ajourés et nom</li>
+    </ul>
+    <p class="note">Images de synthèse des modèles.</p>
+    <form class="oform" id="oform" novalidate>
+      <h3>Commande ton ornement personnalisé</h3>
+      <p class="hint">Décris ton idée : on la sculpte en 3D pour toi. À partir de 12 $ chacun, avec le rabais de volume dès 2 ornements. Choisis la couleur de l'ornement et celle du texte. Le prix final est confirmé par texto selon la grosseur et le nombre de couleurs.</p>
+      <label>Modèle de départ
+        <select id="o-mod">
+          <option>Cœur coussin</option><option>Le p'tit tas</option><option>Flocon d'os 3D</option><option>Boule étoilée</option><option>Couronne de houx</option><option>Sapin étoilé</option><option>Rondin du bûcheron</option><option>Boule aux flocons</option><option>Une toute nouvelle idée</option>
+        </select>
+      </label>
+      <label>Nom à écrire<input id="o-nom" maxlength="30" autocomplete="off" placeholder="ex. Alycia"></label>
+      <label>Couleur de l'ornement<select id="o-col"></select></label>
+      <label>Couleur du texte (le nom)<select id="o-tcol"></select></label>
+      <label class="full">Ton idée à imprimer<textarea id="o-idee" maxlength="500" placeholder="ex. un cœur avec de la neige sous le nom, deux petits flocons en haut à droite et un petit cœur en haut à gauche"></textarea></label>
+      <div class="go"><button class="add" type="submit">Ajouter à ma commande</button><span id="o-msg" role="status"></span></div>
+    </form>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap">
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="credits band">
+  <div class="wrap">
+    <h2>Claraliti 3D · 819-674-5753</h2>
+    <p style="margin:0 0 18px">Imprimé avec amour, et un peu d'aide de Clara.</p>
+    <h2>Merci aux créateurs</h2>
+    Les ornements de Noël personnalisés sont des créations maison Claraliti, sauf la boule aux flocons, d'après <a href="https://www.printables.com/model/253402">Customizable Christmas Name Ornament</a> de Lyl3 (Printables, licence CC BY-SA). Les autres modèles viennent de Creality Cloud, de MakerWorld et de Printables, sous des licences qui permettent la vente (Creative Commons BY, BY-SA, BY-ND avec usage commercial, ou CC0). Photos des créateurs ; ton objet peut varier en couleur et en fini.
+    <ul id="cred"></ul>
+  </div>
+</section>
+
+<div class="slip" id="slip">
+  <div class="panel" id="panel">
+    <ol id="lines"></ol>
+    <p class="how">Envoie ta commande par courriel (ton application de courriel s'ouvre avec la liste déjà écrite), ou copie-la dans un texto au <b>819-674-5753</b>. Ajoute ton nom et la couleur voulue.</p>
+    <div class="acts">
+      <button class="main" id="mail" type="button">Envoyer par courriel</button>
+      <button class="ghost" id="copy" type="button">Copier pour un texto</button>
+      <button class="ghost" id="clear" type="button">Vider la liste</button>
+    </div>
+  </div>
+  <div class="slipbar">
+    <div class="sum" id="sum">Ta liste est vide.</div>
+    <a class="tel" href="tel:+18196745753">819-674-5753</a>
+    <button class="main" id="toggle" type="button" disabled>Voir ma commande</button>
+  </div>
+</div>
+
+<script>
+{
+const COST_PER_G = 0.030, MARGIN = 10, MIN_PRICE = 5;
+const CATS = [["all","Tout"],["new","Nouveautés"],["auto","Pour les fans de char"],["toy","Jouets et anti-stress"],["key","Porte-clés"],["acc","Pinces à billets"],["deco","Déco de Noël"],["home","Maison et bureau"],["whistle","Sifflets et appeaux"],["kitchen","Cuisine"],["beauty","Bijoux et beauté"],["pet","Pour les animaux"],["hunt","Chasse et pêche"],["low","Moins de 10 $"]];
+const P = [
+ {id:"levier",cat:"auto",n:"Levier de vitesses anti-stress",d:"Un mini levier de vitesses qui passe pour vrai dans sa grille. Imprimé en 20 minutes, parfait pour le mono de la famille.",g:4.63,by:"JB designs",s:"gear-shift-fidget-toy"},
+ {id:"etoilepoignee",cat:"toy",n:"Étoile anti-stress à poignée",d:"Une petite étoile en accordéon qui s'étire quand on tire sur la poignée. Simple, légère et addictive.",price:8,g:7.80,by:"Howzit Made SA",s:"star-fidget-strongest-handle-quick-mini-2-sizes"},
+ {id:"etoileblanche",cat:"toy",n:"Étoile anti-stress",d:"Une étoile en couches qui se déplie et se replie dans la main. Toute simple, de la couleur de ton choix.",g:34.75,by:"inu5881925805",s:"fidget-star-print"},
+ {id:"cone",cat:"toy",n:"Cône spirale anti-stress",d:"Un cône en spirale qui tourne dans un autre. Hypnotisant, et un des fidgets les plus aimés.",g:26.26,by:"Technolazerax13",s:"fidget-spinner-cone"},
+ {id:"grenouille",cat:"toy",n:"Grenouille articulée",d:"Petite grenouille qui bouge les pattes. Tient dans la main, imprimée d'un seul morceau.",g:22.49,by:"Tinker Link",s:"articulating-frog-model"},
+ {id:"engrenages",cat:"toy",n:"Engrenages anti-stress",d:"Deux roues dentées qui tournent ensemble sous le pouce. Simple et très satisfaisant.",g:13.16,by:"Braden3D",s:"fidget-gears"},
+ {id:"twistball",cat:"toy",n:"Boule torsadée anti-stress",d:"Une boule en spirale qu'on tourne et qui se détortille. Très populaire, superbe en filament soie.",g:25.02,by:"pairussj",s:"twist-ball-fidget-toy"},
+ {id:"cubeinfini",cat:"toy",n:"Cube infini",d:"Un cube qui se plie et se déplie sans fin. Impossible de le lâcher.",g:29.52,by:"AsTa & Noni",s:"cubo-infinito-fidget-toy"},
+ {id:"anneaux",cat:"toy",n:"Anneaux qui tournent",d:"Des anneaux emboités qui pivotent les uns dans les autres. Hypnotisant sur un bureau.",g:28.73,by:"AsTa & Noni",s:"spinning-ring-fidget-toy"},
+ {id:"flexyring",cat:"toy",n:"Anneau flexible",d:"Un anneau en ressort qui se tortille dans tous les sens. Ultra satisfaisant, en PLA ordinaire.",g:19.95,by:"William Parris",s:"ultra-satisfying-fidget-flexy-ring-no-tpu"},
+ {id:"fidget4",cat:"toy",n:"Fidget 4 en 1",d:"Un bouton qui clique, une roulette, un joystick et une glissière, dans la paume de la main.",g:8.33,by:"William Parris",s:"4-in-1-minimalist-simple-satisfying-fidget"},
+ {id:"fromage",cat:"toy",n:"Fromage anti-stress",d:"Une pointe de fromage à trous qui cache un petit cliqueur. Drôle et mignon.",g:8.96,by:"Cobuild",s:"cheese-fidget"},
+ {id:"ittybitty",cat:"toy",n:"Mini toupie à doigts",d:"Une toute petite toupie à trois branches qui tourne longtemps. Parfaite pour les bas de Noël.",g:3.08,by:"Tinker Link",s:"itty-bitty-spinner"},
+ {id:"sapinspirale",cat:"toy",n:"Sapin spirale anti-stress",d:"Un sapin de Noël en spirale qui tourne dans son cône. Magnifique en deux couleurs.",g:20.62,by:"Olivers3Dprints",s:"xmas-spiral-fidget-free-sale"},
+ {id:"coeurpc",cat:"key",n:"Porte-clés cœur anti-stress",d:"Un cœur à tripoter quand on est nerveux, toujours dans la poche.",g:6.95,by:"pairussj",s:"fidget-heart-shaped-keychain-fast-print"},
+ {id:"coreen",cat:"key",n:"Porte-clés petit cœur avec les doigts",d:"Le petit cœur fait avec les doigts, en porte-clés. Tout mignon pour quelqu'un qu'on aime.",g:3.59,by:"EndEDV3",s:"keychain-cute-i-love-you-korean"},
+ {id:"haltere",cat:"key",n:"Porte-clés haltère",d:"Une mini haltère pour les clés du sportif de la gang.",g:7.99,by:"Saimon28",s:"keychain-dumbbell"},
+ {id:"touche",cat:"key",n:"Porte-clés touche de clavier",d:"Une touche de clavier qui clique pour vrai, au bout des clés. Le petit plaisir du gamer.",g:11.76,by:"mustafayalçınid",s:"keyboard-clicker-keychain"},
+ {id:"pcgarage",cat:"key",n:"Porte-clés Garage Le Général",d:"Le porte-clés officiel du garage : logo en relief à l'avant, code QR pour prendre rendez-vous au dos.",g:10.61,own:true},
+ {id:"pcdore",cat:"key",n:"Porte-clés Garage Le Général doré",d:"La version VIP : logo doré sur fond noir, code QR pour prendre rendez-vous au dos.",g:10.61,own:true},
+ {id:"pince",cat:"acc",n:"Pince à billets",d:"Pince à billets légère qui se glisse dans une poche. Idéale pour un bas de Noël.",g:6.51,by:"Ryan Shelburg",s:"custom-3d-money-clip"},
+ {id:"coolclip",cat:"acc",n:"Pince à billets « Cool »",d:"Une pince à billets au look différent pour garder ses billets pliés.",g:5.85,by:"NotJustLayers",s:"cool-money-clip"},
+ {id:"miniclip",cat:"acc",n:"Pince à billets minimaliste",d:"La plus simple et la plus mince de la gang.",g:6,by:"AsTa & Noni",s:"minimalist-money-clip"},
+ {id:"mw2605902",cat:"toy",n:"Dragon méca flexible",d:"Un dragon robot tout articulé, imprimé d'un seul morceau. Il se tortille dans la main.",g:55,by:"OrangeSs",mw:"2605902-flexi-mecha-dragon"},
+ {id:"mw2872869",cat:"toy",n:"Grenouille sauteuse",d:"On appuie sur son dos et elle saute pour vrai ! Fous rires garantis.",g:63,by:"Niski",mw:"2872869-jumping-frog-fidget-toy"},
+ {id:"mw1352059",cat:"toy",n:"Petit robot articulé",d:"Un robot mignon aux bras et jambes qui bougent, sorti de l'imprimante tout assemblé.",g:12,by:"Kroesdesign",mw:"1352059-cute-articulated-robot-print-in-place"},
+ {id:"mw2299667",cat:"toy",n:"Pieuvre articulée",d:"Une petite pieuvre aux tentacules qui ondulent. Parfaite pour les bas de Noël.",g:11,by:"Timmy_1293",mw:"2299667-articulated-octopus-commercial-use-allowed"},
+ {id:"mw943674",cat:"toy",n:"Pieuvre adorable",d:"Une pieuvre toute ronde et souriante, un des modèles les plus aimés de MakerWorld.",g:30,by:"Davis_County_Library",mw:"943674-cute-octopus-version-3"},
+ {id:"mw2653169",cat:"toy",n:"Axolotl articulé",d:"Un mini axolotl qui bouge, une seule couleur, tout mignon.",g:10,by:"Amanda Roos",mw:"2653169-cute-axolotl-free-to-sell-no-ams"},
+ {id:"mw424482",cat:"toy",n:"Licorne flexible",d:"Une licorne articulée qui se plie dans tous les sens. Superbe en filament arc-en-ciel.",g:23,by:"Xeraj",mw:"424482-flexible-unicorn-articulated-unicorn"},
+ {id:"mw82203",cat:"toy",n:"Avion à élastique qui vole",d:"On remonte l'hélice avec l'élastique et il vole pour vrai. Se pose aussi sur un support.",g:130,by:"rePlayWorks",mw:"82203-rubber-band-powered-propeller-plane"},
+ {id:"mw2766948",cat:"toy",n:"Tic-tac-toe de poche",d:"Un jeu de tic-tac-toe avec ses X et ses O, à traîner en voyage ou sur le bureau.",g:10,by:"Deadgame",mw:"2766948-tic-tac-toe-board-game-portable-3d-print"},
+ {id:"mw1996171",cat:"deco",n:"Petit gnome à l'étoile",d:"Un gnome tout blanc qui tient une étoile. Une belle petite déco d'hiver.",g:11,by:"Markosov",mw:"1996171-cute-gnome-with-star-christmas"},
+ {id:"mw86094",cat:"deco",n:"Cerf de Noël ajouré",d:"Un cerf élégant tout en dentelle, avec de grands bois. Magnifique avec une lumière derrière.",g:46,by:"Štístkáč",mw:"86094-voronoi-holiday-christmas-deer"},
+ {id:"mw2088813",cat:"deco",n:"Flocon de neige 3D à assembler",d:"Un gros flocon en 3D qui s'emboîte sans colle. À suspendre dans la fenêtre ou dans le sapin.",g:55,by:"1katkov",mw:"2088813-3d-snowflake-puzzle-snap-fit-new-year-s-decor"},
+ {id:"mw1250577",cat:"deco",n:"Étoile de sapin",d:"Une étoile à dix branches pour le haut du sapin.",g:86,by:"hyperZ",mw:"1250577-christmas-tree-star"},
+ {id:"mw1926874",cat:"deco",n:"Trio de sapins minimalistes",d:"Trois petits sapins modernes, à mettre sur un manteau de foyer ou une tablette.",g:35,by:"C4UStudio",mw:"1926874-minimalist-3d-printed-christmas-tree-trio"},
+ {id:"mw806001",cat:"deco",n:"Ornement patte de chien",d:"Une boule en forme de patte pour le toutou de la famille.",g:12,by:"JBCreazioni",mw:"806001-customizable-christmas-tree-decoration-dog-paw"},
+ {id:"mw2185147",cat:"home",n:"Vase moderne en vagues",d:"Un vase décoratif aux lignes ondulées. Beau cadeau d'hôtesse.",g:137,by:"DueMakers",mw:"2185147-modern-design-decorative-vase-free-commercial-use"},
+ {id:"mw1514079",cat:"home",n:"Bol en treillis",d:"Un bol ajouré en mailles, pour les clés, les fruits ou les décos.",g:85,by:"KL Worx",mw:"1514079-mesh-bowl-free-commercial-license"},
+ {id:"mw2669566",cat:"home",n:"Support de téléphone",d:"Un support de cellulaire simple et solide pour le bureau ou la table de chevet.",g:52,by:"alainpoli147",mw:"2669566-minimalist-stand-phone"},
+ {id:"mw740065",cat:"hunt",n:"Bouée de pêche",d:"Une bouée bien visible pour le coffre à pêche.",g:35,by:"Inhar",mw:"740065-fishing-buoy"},
+ {id:"mw650398",cat:"whistle",n:"Oiseau siffleur à eau",d:"On met un peu d'eau dedans, on souffle, et il gazouille comme un vrai petit oiseau. Les enfants l'adorent.",g:15,by:"Amazingsquid102",mw:"650398-warbler-water-whistle",nw:"2026-12-06"},
+ {id:"mw1249018",cat:"whistle",n:"Oiseau gazouilleur à longue queue",d:"Un autre oiseau siffleur à eau, avec une queue plus longue pour souffler plus facilement.",g:28,by:"asprint",mw:"1249018-3d-chirping-bird-whistle",nw:"2026-12-06"},
+ {id:"mw2249291",cat:"whistle",n:"Mini sifflet à coulisse",d:"On souffle en montant et descendant la tige : la note glisse comme dans les dessins animés.",g:2,by:"Tine Pretnar",mw:"2249291-mini-slide-whistle",nw:"2026-12-06"},
+ {id:"canard",cat:"whistle",n:"Appeau à canard",d:"Un vrai appeau qui fait le son du canard. Pour le chasseur, ou juste pour faire rire.",g:22.21,by:"Chox",s:"customizable-duck-call",nw:"2026-12-06"},
+ {id:"corneille",cat:"whistle",n:"Appeau à corneille",d:"Imite le cri de la corneille. Petit, solide, se traîne partout.",g:19.45,by:"mikkel2024",s:"crow-call-2",nw:"2026-12-06"},
+ {id:"mw2992807",cat:"toy",n:"Mini planche One Wheel",d:"Une mini planche à une roue pour les doigts, qui roule et se balance. Le fidget des planchistes.",g:24,by:"Levi Creates",mw:"2992807-one-wheel-skateboard-fidget",nw:"2026-12-06"},
+ {id:"mw3546000",cat:"toy",n:"Toupie sapin de Noël",d:"Une petite toupie en forme de sapin qui tourne longtemps. Parfaite pour les bas de Noël.",g:10,by:"Trazelman",mw:"3546000-christmas-tree-spinning-top-quick-print-fidget",nw:"2026-12-06"},
+ {id:"mw389654",cat:"toy",n:"Yo-yo à roue libre",d:"Un vrai yo-yo réglable qui dort au bout de la corde. Il tourne longtemps.",g:24,by:"Yoshman1984",mw:"389654-yo-yo-with-freewheel",nw:"2026-12-06"},
+ {id:"mw33112",cat:"toy",n:"Éléphant flexible",d:"Un éléphant tout articulé qui se tortille, en petit ou en gros format.",g:20,by:"wisetait",mw:"33112-cute-flexible-elephant-large-and-small",nw:"2026-12-06"},
+ {id:"mw520410",cat:"toy",n:"Petit tracteur à assembler",d:"Un tracteur à monter soi-même, pour jouer ou pour décorer. Le cadeau du petit fermier.",g:13,by:"Vito Calabrese",mw:"520410-trattore-tractor",nw:"2026-12-06"},
+ {id:"mw1096387",cat:"toy",n:"Rondelle de hockey de rue",d:"Une rondelle pour jouer au hockey dans la rue ou dans l'entrée de garage. Car! Balle!",g:35,by:"BDDesigns",mw:"1096387-street-hockey-puck",nw:"2026-12-06"},
+ {id:"mw1679526",cat:"deco",n:"Lapin mignon",d:"Un petit lapin style chibi, tout rond et adorable, d'une seule couleur.",g:8,by:"user_1541493983",mw:"1679526-cute-rabbit",nw:"2026-12-06"},
+ {id:"mw1517379",cat:"deco",n:"Hibou sur la lune",d:"Un hibou perché sur un croissant de lune. Une belle petite sculpture pour une tablette.",g:18,by:"Cosa_93",mw:"1517379-owl-on-crescent-moon",nw:"2026-12-06"},
+ {id:"mw2514392",cat:"deco",n:"Chien ballon",d:"Le chien en ballon classique, version moderne. Superbe en argent, or ou rouge.",g:80,by:"mori",mw:"2514392-balloon-dog-figure",nw:"2026-12-06"},
+ {id:"mw2587066",cat:"deco",n:"Bonsaï",d:"Un petit bonsaï qui ne demande jamais d'eau. Zen sur un bureau.",g:61,by:"giumessina",mw:"2587066-bonsai",nw:"2026-12-06"},
+ {id:"mw2869245",cat:"deco",n:"Mini boîte-cadeau",d:"Une jolie petite boîte qui se plie, pour emballer une bague, des bonbons ou une carte-cadeau.",g:19,by:"Cartens",mw:"2869245-elegant-mini-gift-box-quick-folding",nw:"2026-12-06"},
+ {id:"mw952139",cat:"home",n:"Support invisible pour manette",d:"Un support presque invisible pour poser sa manette de jeu sur le meuble. Le cadeau du gamer.",g:9,by:"Luke",mw:"952139-xbox-invisible-stand-holder-controller-original",nw:"2026-12-06"},
+ {id:"mw1724626",cat:"home",n:"Étagères à étages",d:"Trois petites étagères en escalier pour montrer figurines et collections.",g:145,by:"Tinker Link",mw:"1724626-modular-tier-shelves-for-mini-s",nw:"2026-12-06"},
+ {id:"mw769605",cat:"home",n:"Signet alligator",d:"Un alligator qui « mord » la page où on est rendu. Drôle pour les lecteurs.",g:5,by:"3d printing",mw:"769605-alligator-bookmark",nw:"2026-12-06"},
+ {id:"mw1467246",cat:"auto",n:"Support de cellulaire pour l'auto",d:"Un support solide qui s'accroche à la grille d'aération et serre le téléphone avec une molette.",g:74,by:"pj_hack",mw:"1467246-the-ultimate-and-optimized-car-phone-holder",nw:"2026-12-06"},
+ {id:"mw2126223",cat:"kitchen",n:"Emporte-pièces de Noël",d:"Un ensemble d'emporte-pièces classiques des fêtes pour faire les biscuits avec les enfants.",g:103,by:"The_echoscapes",mw:"2126223-0traditional-christmas-cookie-cutters",nw:"2026-12-06"},
+ {id:"mw1951421",cat:"kitchen",n:"Tampon à biscuits Joyeux Noël",d:"Un emporte-pièce avec tampon qui écrit « Merry Christmas » sur le biscuit.",g:7,by:"P2T",mw:"1951421-cookie-stamp-cutter-merry-christmas",nw:"2026-12-06"},
+ {id:"mw2837500",cat:"kitchen",n:"Pince à sac chat",d:"Une pince mignonne en forme de chat pour fermer les sacs de chips ou de café.",g:8,by:"Muuurt",mw:"2837500-cute-cat-bag-clips",nw:"2026-12-06"},
+ {id:"mw1080261",cat:"beauty",n:"Bracelet à maillons",d:"Un bracelet qu'on monte en clipsant les maillons, ajustable à la bonne grandeur.",g:22,by:"BaGooN",mw:"1080261-chain-link-bracelet",nw:"2026-12-06"},
+ {id:"mw719049",cat:"beauty",n:"Boucles d'oreilles flocons",d:"Des flocons de neige tout fins à porter aux oreilles pour les fêtes. Crochets inclus.",g:3,by:"instintkiller",mw:"719049-earring-snowflakes-copo-de-nieve",nw:"2026-12-06"},
+ {id:"mw2029336",cat:"beauty",n:"Présentoir à boucles d'oreilles",d:"Un cadre minimaliste pour accrocher et montrer ses boucles d'oreilles.",g:96,by:"Recflying",mw:"2029336-minimalist-frame-display-earring-stand-organizer",nw:"2026-12-06"},
+ {id:"mw60457",cat:"beauty",n:"Porte-bagues dinosaure",d:"Un petit dinosaure dont le long cou garde les bagues en sécurité.",g:13,by:"Asphalt3D",mw:"60457-ringosaurus-ring-holder",nw:"2026-12-06"},
+ {id:"mw970588",cat:"beauty",n:"Pince à chignon",d:"Une pince pour faire un beau chignon français en deux secondes.",g:14,by:"むい",mw:"970588-french-twist-hair-clip",nw:"2026-12-06"},
+ {id:"mw479715",cat:"beauty",n:"Peigne à barbe",d:"Un peigne-guide pour tailler une barbe bien droite. Le cadeau des barbus.",g:19,by:"IDEA 3D",mw:"479715-beard-shaping-comb",nw:"2026-12-06"},
+ {id:"mw2138778",cat:"pet",n:"Jouet ressort pour chat",d:"Un ressort en spirale qui rebondit quand le chat le frappe. Il ne s'en lasse pas.",g:65,by:"jmcpheron",mw:"2138778-pounce-a-pult-spiral-cat-toy",nw:"2026-12-06"},
+ {id:"mw3005205",cat:"pet",n:"Crochet à laisse patte de chien",d:"Un crochet mural en forme de patte pour la laisse, le collier ou les clés.",g:42,by:"ShayMakes",mw:"3005205-dog-paw-leash-holder-hook",nw:"2026-12-06"},
+ {id:"pr65",cat:"whistle",n:"Sifflet puissant",d:"Un petit sifflet qui siffle fort pour vrai. Pour l'entraîneur, le camping ou le porte-clés.",g:4,by:"Prusa Research",pr:"65-whistle",nw:"2026-12-06"},
+ {id:"pr3120",cat:"home",n:"Vase torsadé",d:"Un vase élégant aux lignes en spirale. Superbe en argent ou en or.",g:72,by:"Prusa Research",pr:"3120-vase",nw:"2026-12-06"},
+ {id:"pr12138",cat:"toy",n:"Boîtes-labyrinthes gigognes",d:"Des boîtes qui s'emboîtent comme des poupées russes, chacune avec son labyrinthe à résoudre. Parfait pour cacher un cadeau ou de l'argent.",g:108,by:"Alain74Martel",pr:"12138-russian-doll-maze-puzzle-box",nw:"2026-12-06"},
+ {id:"pr32478",cat:"home",n:"Soucoupe pour plante",d:"Une soucoupe simple et jolie sous un pot de fleurs.",g:16,by:"Michael",pr:"32478-simple-plant-pot-coaster",nw:"2026-12-06"},
+ {id:"pr40017",cat:"toy",n:"Boîte casse-tête",d:"Facile à imprimer, difficile à ouvrir ! On y cache un petit cadeau.",g:136,by:"TOASTYMO",pr:"40017-puzzle-box-easy-to-print-hard-to-solve",nw:"2026-12-06"},
+ {id:"pr41996",cat:"beauty",n:"Boucles d'oreilles coccinelles",d:"De petites coccinelles légères à porter aux oreilles. Crochets inclus.",g:2,by:"phi.gl",pr:"41996-ladybug-earrings",nw:"2026-12-06"},
+ {id:"pr41997",cat:"beauty",n:"Boucles d'oreilles abeilles",d:"Des abeilles toutes fines et légères. Superbes en jaune et noir.",g:1,by:"phi.gl",pr:"41997-bee-earrings",nw:"2026-12-06"},
+ {id:"pr42097",cat:"beauty",n:"Boucles d'oreilles hiboux",d:"Deux petits hiboux à porter aux oreilles. Crochets inclus.",g:1,by:"phi.gl",pr:"42097-owl-earrings",nw:"2026-12-06"},
+ {id:"pr46241",cat:"toy",n:"T-rex flexible",d:"Un dinosaure tout articulé qui se tortille, imprimé d'un seul morceau. Un classique.",g:19,by:"DrLex",pr:"46241-flexi-rex-with-stronger-links",nw:"2026-12-06"},
+ {id:"pr83628",cat:"kitchen",n:"Pince à sac",d:"Une pince qui sort de l'imprimante toute montée, pour garder les chips croustillantes.",g:12,by:"neoyarus",pr:"83628-print-in-place-bag-clip",nw:"2026-12-06"},
+ {id:"pr126404",cat:"auto",n:"Pince à lunettes pour l'auto",d:"Une pince qui garde les lunettes de soleil sur le pare-soleil, toujours à portée de main.",g:19,by:"Celta",pr:"126404-sunglasses-car-clip",nw:"2026-12-06"},
+ {id:"pr131488",cat:"deco",n:"Rose-vase spirale",d:"Une rose qui est aussi un petit vase. Une fleur qui ne fane jamais.",g:23,by:"lytta",pr:"131488-spiral-vase-rose",nw:"2026-12-06"},
+ {id:"pr133800",cat:"auto",n:"Poubelle de portière",d:"Une petite poubelle qui se glisse dans la pochette de la portière. Fini les papiers qui traînent.",g:69,by:"Katarn",pr:"133800-car-door-trash-bin",nw:"2026-12-06"},
+ {id:"pr159912",cat:"deco",n:"Œuf de dragon",d:"Un œuf de dragon à écailles articulées qui se tortille dans la main. Fascinant.",g:27,by:"YBlood - Tony Youngblood",pr:"159912-the-original-dragon-egg-new-improved-for-2022",nw:"2026-12-06"},
+ {id:"pr175046",cat:"key",n:"Porte-clés T-rex flexible",d:"Un mini T-rex articulé au bout des clés.",g:7,by:"sander19",pr:"175046-flexi-rex-keychain",nw:"2026-12-06"},
+ {id:"pr179001",cat:"home",n:"Support à écouteurs",d:"Un support stylé pour poser son casque d'écoute sur le bureau.",g:89,by:"LordTalon34",pr:"179001-headphone-stand",nw:"2026-12-06"},
+ {id:"pr230067",cat:"home",n:"Sous-verres chats casse-tête",d:"Des sous-verres en forme de chats qui s'emboîtent comme un casse-tête.",g:6,by:"aMaz",pr:"230067-puzzle-cat-coaster-support",nw:"2026-12-06"},
+ {id:"pr231691",cat:"toy",n:"Roulette cliquante anti-stress",d:"Une roulette qui clique à chaque cran sous le pouce. Satisfaisant et discret.",g:8,by:"BaGooN",pr:"231691-fidget-clicking-wheel-20",nw:"2026-12-06"},
+ {id:"pr233416",cat:"toy",n:"Petite pelle mécanique flexible",d:"Une pelle mécanique articulée imprimée d'un seul morceau. Pour le futur opérateur.",g:11,by:"SHR3D.eu",pr:"233416-small-tractor-flexi-excavator-printed-in-one-piece",nw:"2026-12-06"},
+ {id:"pr249411",cat:"deco",n:"Crâne de dragon",d:"Une sculpture de crâne de dragon très détaillée. Superbe sur une tablette.",g:76,by:"Printed Into Existence",pr:"249411-dragon-skull",nw:"2026-12-06"},
+ {id:"pr301964",cat:"beauty",n:"Boucles crâne de corbeau",d:"Des crânes de corbeau à porter en boucles d'oreilles ou en pendentif. Style gothique.",g:3,by:"Melix",pr:"301964-crow-skull-earrings-pendant",nw:"2026-12-06"},
+ {id:"pr303722",cat:"deco",n:"Petit fantôme chien",d:"Un toutou fantôme tout mignon. Adorable en blanc ou en rose silk.",g:11,by:"ncsandor",pr:"303722-cute-dog-ghost",nw:"2026-12-06"},
+ {id:"pr431599",cat:"hunt",n:"Flotteur de pêche",d:"Un flotteur bien visible pour la pêche au lac.",g:13,by:"ian123411",pr:"431599-fishing-float",nw:"2026-12-06"},
+ {id:"pr437842",cat:"toy",n:"Boîte à dés à iris",d:"Une boîte qui s'ouvre comme un iris d'appareil photo en tournant le couvercle. Magique.",g:114,by:"squinn",pr:"437842-irising-door-dice-holder-updated",nw:"2026-12-06"},
+ {id:"pr495045",cat:"beauty",n:"Arbre à bijoux",d:"Un support pour accrocher colliers, bracelets et bagues.",g:71,by:"squinn",pr:"495045-jewelry-organizer-stand",nw:"2026-12-06"},
+ {id:"pr503400",cat:"home",n:"Sous-verre étoile de mer",d:"Une étoile de mer flexible qui sert de sous-verre. Pour les amoureux de la mer.",g:18,by:"squinn",pr:"503400-flexi-starfish-coaster",nw:"2026-12-06"},
+ {id:"pr514527",cat:"home",n:"Serre-livres hibou",d:"Un hibou qui tient les livres droits sur la tablette.",g:226,by:"Peter Farell",pr:"514527-owl-book-end",nw:"2026-12-06"},
+ {id:"pr618300",cat:"toy",n:"Araignée articulée",d:"Une araignée aux pattes qui bougent. Pour faire peur (un peu) !",g:24,by:"soozafone",pr:"618300-articulated-spider",nw:"2026-12-06"},
+ {id:"pr616349",cat:"toy",n:"Dé tordu",d:"Un dé à la forme bizarre mais qui roule juste. Il intrigue tout le monde à la table.",g:4,by:"Carlos Luna",pr:"616349-skew-dice",nw:"2026-12-06"},
+ {id:"pr666852",cat:"deco",n:"Lanterne japonaise",d:"Un bougeoir de style japonais pour une chandelle à DEL. Belle lumière douce.",g:42,by:"ncsandor",pr:"666852-japanese-style-candle-holder-with-extra-parts",nw:"2026-12-06"},
+ {id:"pr707953",cat:"home",n:"Signet chien",d:"Un toutou qui garde la page. Mignon pour les lecteurs.",g:4,by:"Otasek3D",pr:"707953-dog-bookmark",nw:"2026-12-06"},
+ {id:"pr1500247",cat:"auto",n:"Grattoir à glace",d:"Un grattoir solide pour le pare-brise. Indispensable au Québec en hiver !",g:41,by:"Emkatech (Mike)",pr:"1500247-ice-scraper-for-car-durable-winter-tool",nw:"2026-12-06"}
+];
+P.forEach(p=>{p.price=p.price||Math.max(MIN_PRICE,Math.round(p.g*COST_PER_G*MARGIN))});   // price: prix fixé par David
+const DISC=[0,0,.10,.15,.20];   // rabais de volume : 2 = -10 %, 3 = -15 %, 4 et plus = -20 %
+const pct=q=>DISC[Math.min(q,4)];
+const lineTot=(p,q)=>Math.round(q*p.price*(1-pct(q)));
+const isNew=p=>!!p.nw&&(Date.now()-new Date(p.nw+"T12:00:00"))<15*864e5;   // nw:"AAAA-MM-JJ" = date d'ajout, « Nouveau » pendant 14 jours
+const COLS=[["Au choix",""],["Rouge","#d62839"],["Bleu","#1f5fd1"],["Blanc","#ffffff"],["Noir","#111111"],["Argent silk","linear-gradient(135deg,#f4f6f8,#9aa3ad 55%,#e3e7eb)"],["Or silk","linear-gradient(135deg,#fff1a8,#d4a10c 55%,#f5c518)"],["Arc-en-ciel","conic-gradient(#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa,#e53935)"],["Vert silk","linear-gradient(135deg,#8ff0b4,#1f9e57 50%,#b8f7cf 80%,#2e9e57)"],["Rose silk","linear-gradient(135deg,#ffe0ef,#f06fa8 50%,#ffd1e6 80%,#f48fb1)"],["Orange silk","linear-gradient(135deg,#ffd9a8,#f57c00 50%,#ffc77a 80%,#e86a00)"]];   // couleurs offertes : si on ne l'a pas en stock, on propose une autre couleur au client
+const ORN=12;   // ornement perso : à partir de 12 $, rabais de volume sur le nombre d'ornements
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let cart={}; try{cart=JSON.parse(localStorage.getItem("cat3d-cart")||"{}")}catch(e){}
+let custom=[]; try{custom=JSON.parse(localStorage.getItem("cat3d-custom")||"[]");if(!Array.isArray(custom))custom=[]}catch(e){custom=[]}
+let cols={}; try{cols=JSON.parse(localStorage.getItem("cat3d-cols")||"{}")||{}}catch(e){cols={}}
+Object.keys(cart).forEach(k=>{const a=Array.isArray(cols[k])?cols[k]:[];while(a.length<cart[k])a.push("Au choix");a.length=cart[k];cols[k]=a});
+let pick={};
+let filter="all";
+const save=()=>{try{localStorage.setItem("cat3d-cart",JSON.stringify(cart));localStorage.setItem("cat3d-custom",JSON.stringify(custom));localStorage.setItem("cat3d-cols",JSON.stringify(cols))}catch(e){}};
+const colTxt=id=>{const c={};(cols[id]||[]).forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c).map(([k,v])=>v>1?`${k} ×${v}`:k).join(", ")};
+const groups=id=>{const c={};(cols[id]||[]).forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c)};   // rabais de volume : par article ET par couleur
+const itemTot=p=>groups(p.id).reduce((a,[,v])=>a+lineTot(p,v),0);
+const catName=k=>(CATS.find(c=>c[0]===k)||["",""])[1];
+
+const colOpts=COLS.map(([c])=>`<option>${esc(c)}</option>`).join("");
+$("o-col").innerHTML=colOpts;$("o-tcol").innerHTML=colOpts;
+$("filters").innerHTML=CATS.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filter}">${l}</button>`).join("");
+$("cred").innerHTML=P.filter(p=>!p.own).map(p=>`<li><a href="${p.pr?"https://www.printables.com/model/"+esc(p.pr):p.mw?"https://makerworld.com/fr/models/"+esc(p.mw):"https://www.crealitycloud.com/fr/model-detail/"+esc(p.s)}">${esc(p.n)}</a> par ${esc(p.by)}${p.pr?" (Printables)":p.mw?" (MakerWorld)":""}</li>`).join("");
+
+function render(){
+  const list=P.filter(p=>filter==="all"||(filter==="low"?p.price<10:filter==="new"?isNew(p):p.cat===filter));
+  $("grid").innerHTML=list.length?list.map(p=>{
+    const q=cart[p.id]||0;
+    const ctl=q?`<div class="qty"><button type="button" data-m="${p.id}" aria-label="Enlever un">−</button><span>${q}</span><button type="button" data-p="${p.id}" aria-label="Ajouter un">+</button></div>`:`<button class="add" type="button" data-p="${p.id}">Ajouter à ma liste</button>`;
+    return `<article class="card"><div class="ph"><img src="img/${p.id}.jpg" alt="${esc(p.n)}" loading="lazy" width="800" height="800"><div class="tag">${p.price}<small>$</small></div>${isNew(p)?`<div class="newb">Nouveau</div>`:""}</div><div class="body"><div class="kind">${esc(catName(p.cat))}</div><h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p><p class="vol">Même couleur : 2 pour <b>${lineTot(p,2)} $</b> · 3 pour <b>${lineTot(p,3)} $</b> · 4 pour <b>${lineTot(p,4)} $</b></p><div class="cpick" role="group" aria-label="Couleur pour ${esc(p.n)}"><span class="clab">Couleur : <b>${esc(pick[p.id]||"Au choix")}</b></span><div class="sw">${COLS.map(([c,bg])=>`<button type="button" data-c="${p.id}" data-cn="${c}" title="${c}" aria-label="${c}" aria-pressed="${(pick[p.id]||"Au choix")===c}"${bg?` style="background:${bg}"`:` class="any"`}>${bg?"":"?"}</button>`).join("")}</div></div><div class="row">${ctl}</div>${q?`<span class="incart">Dans ta liste : ${esc(colTxt(p.id))}</span>`:""}${p.perso?`<span class="pnote">+ ${p.perso} $ avec un nom</span><div class="perso"><input id="pn-${p.id}" maxlength="20" autocomplete="off" placeholder="Nom à écrire" aria-label="Nom à écrire sur ${esc(p.n)}"><select id="pt-${p.id}" aria-label="Couleur du texte sur ${esc(p.n)}">${COLS.map(([c])=>`<option>Texte : ${esc(c)}</option>`).join("")}</select><button type="button" class="add2" data-pn="${p.id}">Avec ce nom : ${p.price+p.perso} $</button></div>`:""}</div></article>`}).join(""):`<p class="empty">Aucun article dans cette catégorie.</p>`;
+  const items=P.filter(p=>cart[p.id]);
+  const paid=custom.filter(c=>c.price), np=items.reduce((a,p)=>a+cart[p.id],0)+paid.length, nc=custom.length-paid.length, ornTot=nc?lineTot({price:ORN},nc):0, tot=items.reduce((a,p)=>a+itemTot(p),0)+paid.reduce((a,c)=>a+c.price,0)+ornTot, n=np+nc;
+  const cTxt=nc?`${nc} ornement${nc>1?"s":""} perso`:"";
+  $("sum").innerHTML=n?`${nc?"à partir de ":""}<b>${tot} $</b> `+[np?`${np} article${np>1?"s":""}`:"",cTxt].filter(Boolean).join(" + "):"Ta liste est vide. Ajoute des cadeaux pour faire ta commande.";
+  $("toggle").disabled=!n; if(!n)$("slip").classList.remove("open");
+  $("toggle").textContent=$("slip").classList.contains("open")?"Fermer":"Voir ma commande";
+  $("lines").innerHTML=items.flatMap(p=>groups(p.id).map(([c,v])=>`<li>${v} × ${esc(p.n)} <span class="lc">(${esc(c)})</span> <span>${pct(v)?`<s>${v*p.price} $</s> `:""}${lineTot(p,v)} $</span>${pct(v)?`<span class="idea">Rabais de volume : -${Math.round(pct(v)*100)} %</span>`:""}</li>`)).join("")+custom.map((c,i)=>`<li>1 × ${c.price?esc(c.m)+" avec le nom":"Ornement perso : "+esc(c.m)}${c.nom?` « ${esc(c.nom)} »`:""} <span>${c.price?c.price+" $":"dès "+ORN+" $"}</span><button class="rm" type="button" data-rc="${i}">Retirer</button>${c.idee?`<span class="idea">Idée : ${esc(c.idee)}</span>`:""}${c.col?`<span class="idea">Couleurs : ${esc(c.col)}</span>`:""}</li>`).join("")+(pct(nc)?`<li>Rabais de volume ornements (${nc}) : -${Math.round(pct(nc)*100)} % <span>-${nc*ORN-ornTot} $</span></li>`:"");
+}
+function orderText(){
+  const items=P.filter(p=>cart[p.id]);
+  const paid=custom.filter(c=>c.price), unp=custom.length-paid.length, ornTot=unp?lineTot({price:ORN},unp):0, tot=items.reduce((a,p)=>a+itemTot(p),0)+paid.reduce((a,c)=>a+c.price,0)+ornTot;
+  const lines=items.flatMap(p=>groups(p.id).map(([c,v])=>`- ${v} x ${p.n} (couleur : ${c}) : ${lineTot(p,v)} $`+(pct(v)?` (rabais de volume -${Math.round(pct(v)*100)} %)`:"")));
+  custom.forEach(c=>lines.push((c.price?`- 1 x ${c.m} personnalisé : ${c.price} $`:`- 1 x Ornement personnalisé (${c.m}) : à partir de ${ORN} $`)+(c.nom?`\n   Nom à écrire : ${c.nom}`:"")+(c.col?`\n   Couleurs : ${c.col}`:"")+(c.idee?`\n   Idée : ${c.idee}`:"")));
+  if(pct(unp))lines.push(`- Rabais de volume ornements (${unp}) : -${Math.round(pct(unp)*100)} % (-${unp*ORN-ornTot} $)`);
+  return "Ma commande de Noël chez Claraliti 3D :\n"+lines.join("\n")+(tot?`\nTotal : ${unp?"à partir de ":""}${tot} $`+(unp?" (prix final des ornements confirmé par texto)":""):"")+`\nSi une couleur manque, proposez-moi-en une autre.\nMon nom :`;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.dataset.f){filter=b.dataset.f;document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));render();return}
+  if(b.dataset.c){pick[b.dataset.c]=b.dataset.cn;render();return}
+  if(b.dataset.p){const k=b.dataset.p;cart[k]=(cart[k]||0)+1;(cols[k]=cols[k]||[]).push(pick[k]||"Au choix");save();render();return}
+  if(b.dataset.m){const k=b.dataset.m;cart[k]=(cart[k]||0)-1;(cols[k]||[]).pop();if(cart[k]<=0){delete cart[k];delete cols[k]}save();render();return}
+  if(b.id==="toggle"){$("slip").classList.toggle("open");render();return}
+  if(b.dataset.pn){const p=P.find(x=>x.id===b.dataset.pn),inp=$("pn-"+p.id),nom=inp.value.trim();if(!nom){inp.placeholder="Écris le nom ici";inp.focus();return}custom.push({m:p.n,nom,price:p.price+p.perso,col:`Objet : ${pick[p.id]||"Au choix"} · Texte : ${$("pt-"+p.id).value.replace(/^Texte : /,"")}`});save();render();return}
+  if(b.dataset.rc!==undefined){custom.splice(+b.dataset.rc,1);save();render();return}
+  if(b.id==="clear"){cart={};cols={};custom=[];save();render();return}
+  if(b.id==="mail"){location.href="mailto:daviddostieblais@gmail.com?subject="+encodeURIComponent("Commande Claraliti 3D")+"&body="+encodeURIComponent(orderText());return}
+  if(b.id==="copy"){const t=orderText();navigator.clipboard.writeText(t).then(()=>{b.textContent="Copié !";setTimeout(()=>b.textContent="Copier pour un texto",1800)}).catch(()=>{b.textContent="Copie impossible : sélectionne la liste";});}
+});
+$("oform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const c={m:$("o-mod").value,nom:$("o-nom").value.trim(),col:`Ornement : ${$("o-col").value} · Texte : ${$("o-tcol").value}`,idee:$("o-idee").value.trim()};
+  const msg=$("o-msg");
+  if(!c.idee&&!c.nom){msg.textContent="Écris au moins le nom ou ton idée.";$("o-idee").focus();return}
+  if(c.m==="Une toute nouvelle idée"&&!c.idee){msg.textContent="Décris ton idée pour qu'on puisse la créer.";$("o-idee").focus();return}
+  custom.push(c);save();render();
+  $("o-nom").value="";$("o-idee").value="";
+  msg.textContent="Ajouté à ta commande ! Ouvre « Voir ma commande » en bas pour l'envoyer.";
+});
+const sv=$("snow");
+const drawSnow=()=>{const W=sv.clientWidth,H=sv.clientHeight;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;let o="";for(let i=0;i<Math.round(W*H/9000);i++){o+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(1+r()*2.2).toFixed(1)}" fill="#fff" opacity="${(.25+r()*.6).toFixed(2)}"/>`}sv.innerHTML=o};
+const snowObs=new ResizeObserver(drawSnow);snowObs.observe(sv);
+const gv=$("garland");
+const drawGarland=()=>{const W=gv.clientWidth,n=Math.max(6,Math.round(W/70)),cols=["#d62839","#f5c518","#c9ced4","#2fa36b"];let p="M0 6";let b="";for(let i=0;i<n;i++){const x0=i*W/n,x1=(i+1)*W/n,xm=(x0+x1)/2;p+=` Q${xm.toFixed(1)} 26 ${x1.toFixed(1)} 6`;const c=cols[i%4];b+=`<rect x="${(xm-3).toFixed(1)}" y="14" width="6" height="5" rx="1" fill="#c9ced4"/><ellipse cx="${xm.toFixed(1)}" cy="28" rx="7" ry="10" fill="${c}"/><ellipse cx="${(xm-2.5).toFixed(1)}" cy="24" rx="2" ry="3.5" fill="#fff" opacity=".55"/>`}gv.innerHTML=`<path d="${p}" fill="none" stroke="#0a2a1f" stroke-width="2"/>`+b};
+const garObs=new ResizeObserver(drawGarland);garObs.observe(gv);
+render();
+}
+</script>
+</body>
+</html>
