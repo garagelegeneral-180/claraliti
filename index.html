@@ -417,7 +417,9 @@ const P = [
  {id:"mw3596436",cat:"deco",n:"Poche du père Noël à craquer",d:"Un petit sac du père Noël qu'on craque pour découvrir une surprise cachée dedans.",g:25,by:"SlowPrints",mw:"3596436-crackable-mystery-santa-s-sack",lk:797,nw:"2026-12-14"},
  {id:"mw3676382",cat:"toy",n:"Boîte-cadeau labyrinthe",d:"Une boîte-cadeau qui ne s'ouvre qu'en résolvant le labyrinthe. Parfait pour cacher un billet ou un bijou.",g:147,by:"Elsborg Design",mw:"3676382-brainteaser-1-maze-gift-box-no-ams-free-to-sell",lk:421,nw:"2026-12-14"}
 ];
-P.forEach(p=>{p.price=p.price||Math.max(MIN_PRICE,Math.round(p.g*COST_PER_G*MARGIN))});   // price: prix fixé par David
+// Marge dégressive : x10 jusqu'à 100 g, x6,7 de 100 à 200 g, x5 au-delà de 200 g (0,30 $ / 0,20 $ / 0,15 $ du gramme)
+const cost=g=>COST_PER_G*(MARGIN*Math.min(g,100)+MARGIN*2/3*Math.max(0,Math.min(g,200)-100)+MARGIN/2*Math.max(0,g-200));
+P.forEach(p=>{p.price=p.price||Math.max(MIN_PRICE,Math.round(cost(p.g)))});   // price: prix fixé par David
 const DISC=[0,0,.10,.15,.20];   // rabais de volume : 2 = -10 %, 3 = -15 %, 4 et plus = -20 %
 const pct=q=>DISC[Math.min(q,4)];
 const lineTot=(p,q)=>Math.round(q*p.price*(1-pct(q)));
